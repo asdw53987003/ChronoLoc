@@ -1,0 +1,28 @@
+ChronoLoc, example run
+Command: python examples/run_example.py --seed 7
+Python 3.13.18, NumPy 2.5.3, PyTorch 2.16.0+cpu
+
+Trained parameters: encoder 171,587, decoding layer 8
+(the encoder has the settings of the paper; the decoding layer of the paper has 11 parameters)
+
+Crashes: 58 on 52 days (21 training, 19 calibration, 18 test); 47 with a queue
+Probe series in the observation windows: 1,805, of which 541 with a labeled passage
+
+First stage: held-out passage loss per series 44.7658 after the first epoch, 1.0733 at the best epoch (14 epochs)
+Estimated on the training crashes: share without a queue 0.20, shares of series with 0, 1, 2 assigned candidates 0.695, 0.305, 0.001, median crossing shift 2.1 s
+Second stage: held-out log posterior of the verified cells -2.728 before, -2.753, -2.759, -2.789 after each epoch; kept: the parameters before the stage
+Decoding layer: c_a 0.950, sigma_a 0.100, p_d 0.020, pi_d [0.5, 0.5], gamma 0.100, epsilon_0 0.050, lambda_sigma 1.000
+
+Test crashes (18): median absolute errors and shares
+                          time (s)  position (m)   within 60 s and 100 m
+Reported record              196.7          92.7                    0.06
+Record-only estimate          85.2          83.2                    0.28
+ChronoLoc, output             26.8          14.4                    0.61
+Crashes with a queue (15): ChronoLoc 22.0 s and 13.9 m, record-only estimate 115.8 s and 80.0 m
+Time error, ChronoLoc minus record-only estimate: -58.4 s [-125.2, 0.0] (bootstrap over days)
+
+Recovered: time 0.67, position 0.67, both 0.61 (required precision 120 s and 100 m)
+90% intervals of the time: coverage 0.89 before and 0.94 after calibration, median calibrated half-width 77 s
+90% intervals of the position: coverage 0.94 before and 1.00 after calibration, median calibrated half-width 22 m
+Calibration groups: position recovered: 14 crashes, level 0.87, position not recovered: 4 crashes, level whole window, time recovered: 14 crashes, level 0.83, time not recovered: 4 crashes, level whole window
+Records decoded jointly with another record of their cluster: 10; for 9 of them a most probable queue was held fixed while the other record was decoded
