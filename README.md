@@ -1,9 +1,9 @@
 # ChronoLoc
 
-Implementation of **ChronoLoc**, the method of the paper *ChronoLoc: Correcting reported freeway crash times and
-positions from sparse probe vehicle trajectories by joint shockwave decoding*. The code follows Section 3,
-Appendix A and Supplementary Section S1 of the paper equation by equation and is written to be read and checked
-against them. It is not optimized for speed (see "Conditions and limits").
+Implementation of **ChronoLoc**, the method of the paper *Correcting reported freeway crash times and positions
+from sparse probe vehicle trajectories: Shockwave-based inference with calibrated uncertainty*. The code follows
+Section 3, Appendix A and Supplementary Section S1 of the paper equation by equation and is written to be read and
+checked against them. It is not optimized for speed (see "Conditions and limits").
 
 ChronoLoc corrects the reported time and position of a freeway crash from the trajectories of the probe vehicles that
 passed the reported site, and states for each of the two quantities whether these data recover it:
